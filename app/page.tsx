@@ -1,5 +1,5 @@
-import NextlooppInitiative from "../nextloopp-initiative"
+import ArticleSummarizer from "../nextloopp-initiative"
 
 export default function Page() {
-  return <NextlooppInitiative />
+  return <ArticleSummarizer />
 }

@@ -122,7 +122,7 @@ function ArticleCard({ data }: { data: ArticleData }) {
     )
 }
 
-export default function NextlooppInitiative() {
+export default function ArticleSummarizer() {
     const [data, setData] = useState<ArticleData>(defaultData)
     const [inputText, setInputText] = useState("")
     const [error, setError] = useState("")
