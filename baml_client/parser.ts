@@ -20,7 +20,7 @@ import { toBamlError } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
 import type { partial_types } from "./partial_types"
 import type * as types from "./types"
-import type {ArticleSummary, Resume} from "./types"
+import type {ArticleSummary, LinkedInPost, Resume} from "./types"
 import type TypeBuilder from "./type_builder"
 
 export class LlmResponseParser {
@@ -63,6 +63,24 @@ export class LlmResponseParser {
     }
   }
   
+  GenerateLinkedInPost(
+      llmResponse: string,
+      __baml_options__?: { tb?: TypeBuilder, clientRegistry?: ClientRegistry }
+  ): LinkedInPost {
+    try {
+      return this.runtime.parseLlmResponse(
+        "GenerateLinkedInPost",
+        llmResponse,
+        false,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+      ) as LinkedInPost
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
 }
 
 export class LlmStreamParser {
@@ -100,6 +118,24 @@ export class LlmStreamParser {
         __baml_options__?.tb?.__tb(),
         __baml_options__?.clientRegistry,
       ) as partial_types.ArticleSummary
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
+  GenerateLinkedInPost(
+      llmResponse: string,
+      __baml_options__?: { tb?: TypeBuilder, clientRegistry?: ClientRegistry }
+  ): partial_types.LinkedInPost {
+    try {
+      return this.runtime.parseLlmResponse(
+        "GenerateLinkedInPost",
+        llmResponse,
+        true,
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+      ) as partial_types.LinkedInPost
     } catch (error) {
       throw toBamlError(error);
     }

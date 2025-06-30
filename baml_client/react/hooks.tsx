@@ -440,3 +440,51 @@ export function useGenerateArticleSummary(
   }
   return useBamlAction(action, props as HookInput)
 }
+/**
+ * A specialized hook for the GenerateLinkedInPost BAML function that supports both streaming and non‑streaming responses.
+ *
+ * **Input Types:**
+ *
+ * - article_text: string
+ *
+ *
+ * **Return Type:**
+ * - **Non‑streaming:** LinkedInPost
+ * - **Streaming Partial:** partial_types.LinkedInPost
+ * - **Streaming Final:** LinkedInPost
+ *
+ * **Usage Patterns:**
+ * 1. **Non‑streaming (Default)**
+ *    - Best for quick responses and simple UI updates.
+ * 2. **Streaming**
+ *    - Ideal for long‑running operations or real‑time feedback.
+ *
+ * **Edge Cases:**
+ * - Ensure robust error handling via `onError`.
+ * - Handle cases where partial data may be incomplete or missing.
+ *
+ * @example
+ * ```tsx
+ * // Basic non‑streaming usage:
+ * const { data, error, isLoading, mutate } = useGenerateLinkedInPost({ stream: false});
+ *
+ * // Streaming usage:
+ * const { data, streamData, isLoading, error, mutate } = useGenerateLinkedInPost({
+ *   stream: true | undefined,
+ *   onStreamData: (partial) => console.log('Partial update:', partial),
+ *   onFinalData: (final) => console.log('Final result:', final),
+ *   onError: (err) => console.error('Error:', err),
+ * });
+ * ```
+ */
+export function useGenerateLinkedInPost(props: HookInput<'GenerateLinkedInPost', { stream: false }>): HookOutput<'GenerateLinkedInPost', { stream: false }>
+export function useGenerateLinkedInPost(props?: HookInput<'GenerateLinkedInPost', { stream?: true }>): HookOutput<'GenerateLinkedInPost', { stream: true }>
+export function useGenerateLinkedInPost(
+  props: HookInput<'GenerateLinkedInPost', { stream?: boolean }> = {},
+): HookOutput<'GenerateLinkedInPost', { stream: true }> | HookOutput<'GenerateLinkedInPost', { stream: false }> {
+  let action: ServerAction = Actions.GenerateLinkedInPost;
+  if (isStreamingProps(props)) {
+    action = StreamingActions.GenerateLinkedInPost;
+  }
+  return useBamlAction(action, props as HookInput)
+}

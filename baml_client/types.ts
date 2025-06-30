@@ -56,6 +56,16 @@ export interface ArticleSummary {
   
 }
 
+export interface LinkedInPost {
+  headline: string
+  opening_hook: string
+  key_insights: string[]
+  industry_impact: string
+  call_to_action: string
+  hashtags: string[]
+  
+}
+
 export interface Resume {
   name: string
   email: string

@@ -19,7 +19,7 @@ import type { BamlRuntime, FunctionResult, BamlCtxManager, Image, Audio, ClientR
 import { toBamlError, type HTTPRequest } from "@boundaryml/baml"
 import type { Checked, Check, RecursivePartialNull as MovedRecursivePartialNull } from "./types"
 import type * as types from "./types"
-import type {ArticleSummary, Resume} from "./types"
+import type {ArticleSummary, LinkedInPost, Resume} from "./types"
 import type TypeBuilder from "./type_builder"
 import { HttpRequest, HttpStreamRequest } from "./sync_request"
 import { LlmResponseParser, LlmStreamParser } from "./parser"
@@ -126,6 +126,29 @@ export class BamlSyncClient {
         collector,
       )
       return raw.parsed(false) as ArticleSummary
+    } catch (error: any) {
+      throw toBamlError(error);
+    }
+  }
+  
+  GenerateLinkedInPost(
+      article_text: string,
+      __baml_options__?: BamlCallOptions
+  ): LinkedInPost {
+    try {
+      const options = { ...this.bamlOptions, ...(__baml_options__ || {}) }
+      const collector = options.collector ? (Array.isArray(options.collector) ? options.collector : [options.collector]) : [];
+      const raw = this.runtime.callFunctionSync(
+        "GenerateLinkedInPost",
+        {
+          "article_text": article_text
+        },
+        this.ctxManager.cloneContext(),
+        options.tb?.__tb(),
+        options.clientRegistry,
+        collector,
+      )
+      return raw.parsed(false) as LinkedInPost
     } catch (error: any) {
       throw toBamlError(error);
     }

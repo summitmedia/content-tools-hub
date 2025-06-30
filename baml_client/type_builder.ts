@@ -24,6 +24,8 @@ export default class TypeBuilder {
     
     ArticleSummary: ClassViewer<'ArticleSummary', "title" | "key_points" | "one_sentence_context" | "why_it_matters" | "big_picture" | "what_to_watch">;
     
+    LinkedInPost: ClassViewer<'LinkedInPost', "headline" | "opening_hook" | "key_insights" | "industry_impact" | "call_to_action" | "hashtags">;
+    
     Resume: ClassViewer<'Resume', "name" | "email" | "experience" | "skills">;
     
     
@@ -31,7 +33,7 @@ export default class TypeBuilder {
     constructor() {
         this.tb = new _TypeBuilder({
           classes: new Set([
-            "ArticleSummary","Resume",
+            "ArticleSummary","LinkedInPost","Resume",
           ]),
           enums: new Set([
             
@@ -41,6 +43,10 @@ export default class TypeBuilder {
         
         this.ArticleSummary = this.tb.classViewer("ArticleSummary", [
           "title","key_points","one_sentence_context","why_it_matters","big_picture","what_to_watch",
+        ]);
+        
+        this.LinkedInPost = this.tb.classViewer("LinkedInPost", [
+          "headline","opening_hook","key_insights","industry_impact","call_to_action","hashtags",
         ]);
         
         this.Resume = this.tb.classViewer("Resume", [

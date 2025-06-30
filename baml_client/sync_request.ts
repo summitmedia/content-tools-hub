@@ -19,7 +19,7 @@ import type { BamlRuntime, BamlCtxManager, ClientRegistry, Image, Audio } from "
 import { toBamlError, HTTPRequest } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
 import type * as types from "./types"
-import type {ArticleSummary, Resume} from "./types"
+import type {ArticleSummary, LinkedInPost, Resume} from "./types"
 import type TypeBuilder from "./type_builder"
 
 type BamlCallOptions = {
@@ -71,6 +71,26 @@ export class HttpRequest {
     }
   }
   
+  GenerateLinkedInPost(
+      article_text: string,
+      __baml_options__?: BamlCallOptions
+  ): HTTPRequest {
+    try {
+      return this.runtime.buildRequestSync(
+        "GenerateLinkedInPost",
+        {
+          "article_text": article_text
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        false,
+      )
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
 }
 
 export class HttpStreamRequest {
@@ -104,6 +124,26 @@ export class HttpStreamRequest {
     try {
       return this.runtime.buildRequestSync(
         "GenerateArticleSummary",
+        {
+          "article_text": article_text
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        true,
+      )
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
+  GenerateLinkedInPost(
+      article_text: string,
+      __baml_options__?: BamlCallOptions
+  ): HTTPRequest {
+    try {
+      return this.runtime.buildRequestSync(
+        "GenerateLinkedInPost",
         {
           "article_text": article_text
         },

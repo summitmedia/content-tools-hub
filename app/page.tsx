@@ -18,7 +18,7 @@ export default function HomePage() {
         </div>
 
         {/* Tools Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {/* Article Analysis Tool */}
           <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-blue-200">
             <CardHeader className="text-center pb-4">

@@ -1,10 +1,10 @@
 "use client"
 
-import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { LinkedinIcon, ExternalLink, Settings, CheckCircle, AlertCircle } from "lucide-react"
-import { LinkedInAPI, DEFAULT_LINKEDIN_CONFIG, type LinkedInPostData } from "../utils/linkedin-api"
+import { AlertCircle, CheckCircle, ExternalLink, LinkedinIcon, Settings } from "lucide-react"
+import { useState } from "react"
+import { DEFAULT_LINKEDIN_CONFIG, LinkedInAPI, type LinkedInPostData } from "../utils/linkedin-api"
 
 interface LinkedInPostButtonProps {
   postText: string

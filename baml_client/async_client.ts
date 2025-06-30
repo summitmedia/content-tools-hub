@@ -20,7 +20,7 @@ import { toBamlError, BamlStream, type HTTPRequest } from "@boundaryml/baml"
 import type { Checked, Check, RecursivePartialNull as MovedRecursivePartialNull } from "./types"
 import type { partial_types } from "./partial_types"
 import type * as types from "./types"
-import type {ArticleSummary, Resume} from "./types"
+import type {ArticleSummary, LinkedInPost, Resume} from "./types"
 import type TypeBuilder from "./type_builder"
 import { AsyncHttpRequest, AsyncHttpStreamRequest } from "./async_request"
 import { LlmResponseParser, LlmStreamParser } from "./parser"
@@ -129,6 +129,29 @@ export class BamlAsyncClient {
     }
   }
   
+  async GenerateLinkedInPost(
+      article_text: string,
+      __baml_options__?: BamlCallOptions
+  ): Promise<LinkedInPost> {
+    try {
+      const options = { ...this.bamlOptions, ...(__baml_options__ || {}) }
+      const collector = options.collector ? (Array.isArray(options.collector) ? options.collector : [options.collector]) : [];
+      const raw = await this.runtime.callFunction(
+        "GenerateLinkedInPost",
+        {
+          "article_text": article_text
+        },
+        this.ctxManager.cloneContext(),
+        options.tb?.__tb(),
+        options.clientRegistry,
+        collector,
+      )
+      return raw.parsed(false) as LinkedInPost
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
 }
 
 class BamlStreamClient {
@@ -194,6 +217,35 @@ class BamlStreamClient {
         raw,
         (a): partial_types.ArticleSummary => a,
         (a): ArticleSummary => a,
+        this.ctxManager.cloneContext(),
+      )
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
+  GenerateLinkedInPost(
+      article_text: string,
+      __baml_options__?: { tb?: TypeBuilder, clientRegistry?: ClientRegistry, collector?: Collector | Collector[] }
+  ): BamlStream<partial_types.LinkedInPost, LinkedInPost> {
+    try {
+      const options = { ...this.bamlOptions, ...(__baml_options__ || {}) }
+      const collector = options.collector ? (Array.isArray(options.collector) ? options.collector : [options.collector]) : [];
+      const raw = this.runtime.streamFunction(
+        "GenerateLinkedInPost",
+        {
+          "article_text": article_text
+        },
+        undefined,
+        this.ctxManager.cloneContext(),
+        options.tb?.__tb(),
+        options.clientRegistry,
+        collector,
+      )
+      return new BamlStream<partial_types.LinkedInPost, LinkedInPost>(
+        raw,
+        (a): partial_types.LinkedInPost => a,
+        (a): LinkedInPost => a,
         this.ctxManager.cloneContext(),
       )
     } catch (error) {

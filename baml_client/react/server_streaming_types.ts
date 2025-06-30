@@ -18,7 +18,7 @@ $ pnpm add @boundaryml/baml
 import type { Check, Checked  } from "../types";
 import type { Image, Audio } from "@boundaryml/baml";
 
-import type {  ArticleSummary,  Resume } from "../types"
+import type {  ArticleSummary,  LinkedInPost,  Resume } from "../types"
 
 import type * as types from "../types"
 import type { partial_types }from "../partial_types";
@@ -26,4 +26,5 @@ import type { partial_types }from "../partial_types";
 export type StreamingServerTypes = {
   ExtractResume: partial_types.Resume,
   GenerateArticleSummary: partial_types.ArticleSummary,
+  GenerateLinkedInPost: partial_types.LinkedInPost,
 }

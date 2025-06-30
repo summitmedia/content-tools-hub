@@ -1,14 +1,26 @@
 "use client"
 
+import { useGenerateLinkedInPost } from "@/baml_client/react/hooks"
+import type { LinkedInPost } from "@/baml_client/types"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import {
     Copy,
     Download,
     ExternalLink,
+    FileText,
     Globe,
     ImageIcon,
     Loader2,
@@ -54,6 +66,26 @@ export default function LinkedInPostPreview() {
   const [linkError, setLinkError] = useState<string | null>(null)
   const [isVerified, setIsVerified] = useState(false)
   const [timestamp, setTimestamp] = useState("1h")
+  const [showArticleDialog, setShowArticleDialog] = useState(false)
+  const [articleText, setArticleText] = useState("")
+  const [generatedPost, setGeneratedPost] = useState<LinkedInPost | null>(null)
+  const [showPreview, setShowPreview] = useState(false)
+  const [isGenerating, setIsGenerating] = useState(false)
+
+  const { mutate: generateLinkedInPost } = useGenerateLinkedInPost({
+    onFinalData: (result: LinkedInPost | undefined) => {
+      if (result) {
+        setGeneratedPost(result)
+        setShowPreview(true)
+        setIsGenerating(false)
+      }
+    },
+    onError: (err: any) => {
+      console.error("Error generating LinkedIn post:", err)
+      setIsGenerating(false)
+      // You could add error handling here
+    }
+  })
 
   const addImage = () => {
     const imageUrl = prompt("Enter image URL:")
@@ -126,12 +158,199 @@ export default function LinkedInPostPreview() {
 
   const hasContent = postText.trim() || media.length > 0 || linkPreview
 
+  const formatLinkedInPost = (post: LinkedInPost): string => {
+    const insights = post.key_insights.map((insight: string) => `• ${insight}`).join('\n')
+    const hashtags = post.hashtags.join(' ')
+    
+    return `${post.headline}
+
+${post.opening_hook}
+
+${insights}
+
+${post.industry_impact}
+
+${post.call_to_action}
+
+${hashtags}`
+  }
+
+  const handleArticleSubmit = async () => {
+    if (!articleText.trim()) return
+
+    setIsGenerating(true)
+    setShowPreview(false)
+    setGeneratedPost(null)
+
+    try {
+      await generateLinkedInPost(articleText.trim())
+    } catch (error) {
+      console.error("Failed to generate post:", error)
+      setIsGenerating(false)
+    }
+  }
+
+  const handleUseGeneratedPost = () => {
+    if (generatedPost) {
+      const formattedPost = formatLinkedInPost(generatedPost)
+      setPostText(formattedPost)
+      setArticleText("")
+      setGeneratedPost(null)
+      setShowPreview(false)
+      setShowArticleDialog(false)
+    }
+  }
+
+  const handleArticleCancel = () => {
+    setArticleText("")
+    setGeneratedPost(null)
+    setShowPreview(false)
+    setShowArticleDialog(false)
+  }
+
+  const handleBackToEdit = () => {
+    setShowPreview(false)
+    setGeneratedPost(null)
+  }
+
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
       <div className="grid md:grid-cols-2 gap-6">
         {/* Editor Panel */}
         <div className="space-y-4">
           <h2 className="text-2xl font-bold">Compose Your Post</h2>
+
+                  <Dialog open={showArticleDialog} onOpenChange={setShowArticleDialog}>
+                      <DialogTrigger asChild>
+                          <Button variant="outline" size="sm">
+                              <FileText className="w-4 h-4 mr-2" />
+                              Paste Article
+                          </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-[800px] max-h-[90vh] overflow-y-auto">
+                          <DialogHeader>
+                              <DialogTitle>
+                                  {showPreview ? "Preview Generated Post" : "Paste Article Content"}
+                              </DialogTitle>
+                              <DialogDescription>
+                                  {showPreview 
+                                    ? "Review the AI-generated LinkedIn post below. You can use it as is or go back to edit the article."
+                                    : "Paste your article content below. We'll generate a professional LinkedIn post for you."
+                                  }
+                              </DialogDescription>
+                          </DialogHeader>
+                          
+                          {!showPreview ? (
+                            <>
+                              <div className="py-4">
+                                  <Textarea
+                                      placeholder="Paste your article content here..."
+                                      value={articleText}
+                                      onChange={(e) => setArticleText(e.target.value)}
+                                      rows={12}
+                                      className="resize-none"
+                                      disabled={isGenerating}
+                                  />
+                                  <div className="flex justify-between items-center text-sm text-gray-500 mt-2">
+                                      <span>{articleText.length} characters</span>
+                                      <span>Max: 1300 characters</span>
+                                  </div>
+                              </div>
+                              <DialogFooter>
+                                  <Button variant="outline" onClick={handleArticleCancel}>
+                                      Cancel
+                                  </Button>
+                                  <Button 
+                                      onClick={handleArticleSubmit} 
+                                      disabled={!articleText.trim() || isGenerating}
+                                  >
+                                      {isGenerating ? (
+                                          <>
+                                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                              Generating Post...
+                                          </>
+                                      ) : (
+                                          "Generate Post"
+                                      )}
+                                  </Button>
+                              </DialogFooter>
+                            </>
+                          ) : (
+                            <>
+                              <div className="py-4 space-y-6">
+                                  {generatedPost && (
+                                      <div className="space-y-4">
+                                          {/* Headline */}
+                                          <div className="p-4 bg-blue-50 rounded-lg">
+                                              <h3 className="font-semibold text-blue-900 mb-2">Headline</h3>
+                                              <p className="text-base font-medium">{generatedPost.headline}</p>
+                                          </div>
+
+                                          {/* Opening Hook */}
+                                          <div className="p-4 bg-indigo-50 rounded-lg">
+                                              <h3 className="font-semibold text-indigo-900 mb-2">Opening Hook</h3>
+                                              <p className="text-base">{generatedPost.opening_hook}</p>
+                                          </div>
+
+                                          {/* Key Insights */}
+                                          <div className="p-4 bg-green-50 rounded-lg">
+                                              <h3 className="font-semibold text-green-900 mb-2">Key Insights</h3>
+                                              <ul className="space-y-2">
+                                                  {generatedPost.key_insights.map((insight, index) => (
+                                                      <li key={index} className="flex items-start gap-2">
+                                                          <span className="text-green-600 mt-1">•</span>
+                                                          <span className="text-sm">{insight}</span>
+                                                      </li>
+                                                  ))}
+                                              </ul>
+                                          </div>
+
+                                          {/* Industry Impact */}
+                                          <div className="p-4 bg-purple-50 rounded-lg">
+                                              <h3 className="font-semibold text-purple-900 mb-2">Industry Impact</h3>
+                                              <p className="text-sm">{generatedPost.industry_impact}</p>
+                                          </div>
+
+                                          {/* Call to Action */}
+                                          <div className="p-4 bg-orange-50 rounded-lg">
+                                              <h3 className="font-semibold text-orange-900 mb-2">Call to Action</h3>
+                                              <p className="text-sm">{generatedPost.call_to_action}</p>
+                                          </div>
+
+                                          {/* Hashtags */}
+                                          <div className="p-4 bg-gray-50 rounded-lg">
+                                              <h3 className="font-semibold text-gray-900 mb-2">Hashtags</h3>
+                                              <div className="flex flex-wrap gap-2">
+                                                  {generatedPost.hashtags.map((hashtag, index) => (
+                                                      <span key={index} className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                                                          {hashtag}
+                                                      </span>
+                                                  ))}
+                                              </div>
+                                          </div>
+
+                                          {/* Final Preview */}
+                                          <div className="p-4 bg-gray-50 rounded-lg">
+                                              <h3 className="font-semibold text-gray-900 mb-2">Final Post Preview</h3>
+                                              <div className="bg-white p-3 rounded border text-sm whitespace-pre-wrap">
+                                                  {formatLinkedInPost(generatedPost)}
+                                              </div>
+                                          </div>
+                                      </div>
+                                  )}
+                              </div>
+                              <DialogFooter>
+                                  <Button variant="outline" onClick={handleBackToEdit}>
+                                      Back to Edit
+                                  </Button>
+                                  <Button onClick={handleUseGeneratedPost}>
+                                      Use This Post
+                                  </Button>
+                              </DialogFooter>
+                            </>
+                          )}
+                      </DialogContent>
+                  </Dialog>
 
           {/* Profile Settings */}
           <Card className="p-4 space-y-4">
@@ -281,7 +500,7 @@ export default function LinkedInPostPreview() {
 
             {/* Post to LinkedIn Button */}
             <div className="pt-4 border-t">
-              <LinkedInPostButton postText={postText} media={media} linkPreview={linkPreview} disabled={!hasContent} />
+              <LinkedInPostButton postText={postText} media={media} linkPreview={linkPreview ?? undefined} disabled={!hasContent} />
             </div>
           </Card>
 
