@@ -10,7 +10,7 @@
     "generate": "baml-cli generate"
   },
   "dependencies": {
-    "@boundaryml/baml": "^0.89.0",
+    "@boundaryml/baml": "^0.213.0",
     "@boundaryml/baml-nextjs-plugin": "^0.1.0",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "1.2.2",
