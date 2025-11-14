@@ -448,6 +448,56 @@ export function useGenerateArticleSummary(
   }
 }
 /**
+ * A specialized hook for the GenerateFacebookPost BAML function that supports both streaming and non‑streaming responses.
+ *
+ * **Input Types:**
+ *
+ * - article_text: string
+ *
+ *
+ * **Return Type:**
+ * - **Non‑streaming:** types.FacebookPost
+ * - **Streaming Partial:** FacebookPost
+ * - **Streaming Final:** types.FacebookPost
+ *
+ * **Usage Patterns:**
+ * 1. **Non‑streaming (Default)**
+ *    - Best for quick responses and simple UI updates.
+ * 2. **Streaming**
+ *    - Ideal for long‑running operations or real‑time feedback.
+ *
+ * **Edge Cases:**
+ * - Ensure robust error handling via `onError`.
+ * - Handle cases where partial data may be incomplete or missing.
+ *
+ * @example
+ * ```tsx
+ * // Basic non‑streaming usage:
+ * const { data, error, isLoading, mutate } = useGenerateFacebookPost({ stream: false});
+ *
+ * // Streaming usage:
+ * const { data, streamData, isLoading, error, mutate } = useGenerateFacebookPost({
+ *   stream: true | undefined,
+ *   onStreamData: (partial) => console.log('Partial update:', partial),
+ *   onFinalData: (final) => console.log('Final result:', final),
+ *   onError: (err) => console.error('Error:', err),
+ * });
+ * ```
+ */
+export function useGenerateFacebookPost(props: HookInput<'GenerateFacebookPost', { stream: false }>): HookOutput<'GenerateFacebookPost', { stream: false }>
+export function useGenerateFacebookPost(props?: HookInput<'GenerateFacebookPost', { stream?: true }>): HookOutput<'GenerateFacebookPost', { stream: true }>
+export function useGenerateFacebookPost(
+  props: HookInput<'GenerateFacebookPost', { stream?: boolean }> = {},
+): HookOutput<'GenerateFacebookPost', { stream: true }> | HookOutput<'GenerateFacebookPost', { stream: false }> {
+  let action: ServerAction = Actions.GenerateFacebookPost;
+  if (isStreamingProps(props)) {
+    action = StreamingActions.GenerateFacebookPost;
+    return useBamlAction(action, props)
+  } else {
+    return useBamlAction(action, props as HookInput<'GenerateFacebookPost', { stream: false }>)
+  }
+}
+/**
  * A specialized hook for the GenerateLinkedInPost BAML function that supports both streaming and non‑streaming responses.
  *
  * **Input Types:**

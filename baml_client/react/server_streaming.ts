@@ -24,7 +24,7 @@ import { b } from '../index';
 import type { Check, Checked  } from "../types";
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml";
 
-import type {  ArticleSummary,  LinkedInPost,  Resume } from "../types"
+import type {  ArticleSummary,  FacebookPost,  LinkedInPost,  Resume } from "../types"
 
 import type * as types from "../types"
 
@@ -65,6 +65,25 @@ export const GenerateArticleSummary = async (
   article_text: string,
 ): Promise<ReadableStream<Uint8Array>> => {
   const stream = b.stream.GenerateArticleSummary(
+    article_text,
+  );
+  return Promise.resolve(stream.toStreamable());
+};
+
+/**
+ * Executes the streaming variant of the "GenerateFacebookPost" BAML action.
+ *
+ * This action initiates a streaming response by calling the corresponding
+ * BAML stream function. The returned stream yields incremental updates.
+ *
+ * @param { string } article_text - Input parameter.
+ *
+ * @returns {ReadableStream<Uint8Array>} A stream that yields incremental updates from the action.
+ */
+export const GenerateFacebookPost = async (
+  article_text: string,
+): Promise<ReadableStream<Uint8Array>> => {
+  const stream = b.stream.GenerateFacebookPost(
     article_text,
   );
   return Promise.resolve(stream.toStreamable());

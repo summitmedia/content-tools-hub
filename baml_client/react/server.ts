@@ -24,7 +24,7 @@ import { b } from '../index';
 import type { Check, Checked  } from "../types";
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml";
 
-import type {  ArticleSummary,  LinkedInPost,  Resume } from "../types"
+import type {  ArticleSummary,  FacebookPost,  LinkedInPost,  Resume } from "../types"
 
 import type * as types from "../types"
 
@@ -64,6 +64,24 @@ export const GenerateArticleSummary = async (
   article_text: string,
 ): Promise<types.ArticleSummary> => {
   return b.GenerateArticleSummary(
+    article_text,
+  );
+};
+
+/**
+ * Executes the "GenerateFacebookPost" BAML action.
+ *
+ * This server action calls the underlying BAML function "GenerateFacebookPost"
+ * with the specified parameters.
+ *
+ * @param { string } article_text - Input parameter.
+ *
+ * @returns {Promise<types.FacebookPost>} A promise that resolves with the result of the action.
+ */
+export const GenerateFacebookPost = async (
+  article_text: string,
+): Promise<types.FacebookPost> => {
+  return b.GenerateFacebookPost(
     article_text,
   );
 };

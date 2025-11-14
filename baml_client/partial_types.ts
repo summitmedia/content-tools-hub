@@ -20,7 +20,7 @@ $ pnpm add @boundaryml/baml
 
 import type { Image, Audio, Pdf, Video } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
-import type {  ArticleSummary,  LinkedInPost,  Resume } from "./types"
+import type {  ArticleSummary,  FacebookPost,  LinkedInPost,  Resume } from "./types"
 import type * as types from "./types"
 
 /******************************************************************************
@@ -43,6 +43,13 @@ export namespace partial_types {
       why_it_matters?: string | null
       big_picture?: string | null
       what_to_watch: string[]
+    }
+    export interface FacebookPost {
+      opening_hook?: string | null
+      main_content?: string | null
+      key_points: string[]
+      call_to_action?: string | null
+      hashtags: string[]
     }
     export interface LinkedInPost {
       headline?: string | null

@@ -57,6 +57,15 @@ export interface ArticleSummary {
   
 }
 
+export interface FacebookPost {
+  opening_hook: string
+  main_content: string
+  key_points: string[]
+  call_to_action: string
+  hashtags: string[]
+  
+}
+
 export interface LinkedInPost {
   headline: string
   opening_hook: string
