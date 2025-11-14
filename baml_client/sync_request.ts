@@ -22,7 +22,7 @@ import type { BamlRuntime, BamlCtxManager, ClientRegistry, Image, Audio, Pdf, Vi
 import { toBamlError, HTTPRequest } from "@boundaryml/baml"
 import type { Checked, Check } from "./types"
 import type * as types from "./types"
-import type {ArticleSummary, LinkedInPost, Resume} from "./types"
+import type {ArticleSummary, FacebookPost, LinkedInPost, Resume} from "./types"
 import type TypeBuilder from "./type_builder"
 import type * as events from "./events"
 
@@ -73,6 +73,31 @@ export class HttpRequest {
       );
       return this.runtime.buildRequestSync(
         "GenerateArticleSummary",
+        {
+          "article_text": article_text
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        false,
+        env,
+      )
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
+  GenerateFacebookPost(
+      article_text: string,
+      __baml_options__?: BamlCallOptions<never>
+  ): HTTPRequest {
+    try {
+      const rawEnv = __baml_options__?.env ? { ...process.env, ...__baml_options__.env } : { ...process.env };
+      const env: Record<string, string> = Object.fromEntries(
+        Object.entries(rawEnv).filter(([_, value]) => value !== undefined) as [string, string][]
+      );
+      return this.runtime.buildRequestSync(
+        "GenerateFacebookPost",
         {
           "article_text": article_text
         },
@@ -154,6 +179,31 @@ export class HttpStreamRequest {
       );
       return this.runtime.buildRequestSync(
         "GenerateArticleSummary",
+        {
+          "article_text": article_text
+        },
+        this.ctxManager.cloneContext(),
+        __baml_options__?.tb?.__tb(),
+        __baml_options__?.clientRegistry,
+        true,
+        env,
+      )
+    } catch (error) {
+      throw toBamlError(error);
+    }
+  }
+  
+  GenerateFacebookPost(
+      article_text: string,
+      __baml_options__?: BamlCallOptions<never>
+  ): HTTPRequest {
+    try {
+      const rawEnv = __baml_options__?.env ? { ...process.env, ...__baml_options__.env } : { ...process.env };
+      const env: Record<string, string> = Object.fromEntries(
+        Object.entries(rawEnv).filter(([_, value]) => value !== undefined) as [string, string][]
+      );
+      return this.runtime.buildRequestSync(
+        "GenerateFacebookPost",
         {
           "article_text": article_text
         },

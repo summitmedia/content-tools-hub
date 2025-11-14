@@ -170,3 +170,68 @@ function GenerateLinkedInPost(article_text: string) -> LinkedInPost {
         {{ article_text }}
     "#
 }
+
+class FacebookPost {
+    opening_hook string @description(#"
+        An attention-grabbing opening that draws readers in.
+        Should be casual, relatable, and make people want to read more.
+        Can be a question, surprising fact, or relatable statement.
+    "#)
+
+    main_content string @description(#"
+        The main body of the post. Should be conversational, engaging, and easy to read.
+        Keep it concise (2-3 short paragraphs max). Focus on what matters to everyday people.
+        Use a friendly, approachable tone. Avoid jargon when possible.
+    "#)
+
+    key_points (string @stream.not_null)[] @description(#"
+        The main takeaways in simple, digestible format.
+        Should be 2-3 short, punchy points that are easy to understand.
+        Use simple language that anyone can relate to.
+    "#)
+
+    call_to_action string @description(#"
+        An engaging call to action that encourages interaction.
+        Should be friendly and invite comments, shares, or reactions.
+        Examples: "What do you think?", "Tag someone who should see this", "Share your thoughts below"
+    "#)
+
+    hashtags (string @stream.not_null)[] @description(#"
+        Relevant hashtags for the post.
+        Include 2-4 popular, relevant hashtags that people actually use on Facebook.
+        Mix of broad and specific tags.
+    "#)
+}
+
+function GenerateFacebookPost(article_text: string) -> FacebookPost {
+    client GPT4oClient
+
+    prompt #"
+        You are an expert at creating engaging Facebook posts from articles and news.
+        Your goal is to create casual, relatable, and shareable content that resonates with a broad audience.
+
+        Create a Facebook post that:
+        - Opens with a hook that grabs attention (question, surprising fact, or relatable statement)
+        - Has a conversational main body that's easy to read (2-3 short paragraphs max)
+        - Presents 2-3 key points in simple, digestible language
+        - Includes an engaging call to action that invites interaction
+        - Uses relevant, popular hashtags
+
+        Facebook style guidelines:
+        - Keep it casual and conversational (not overly formal)
+        - Write like you're talking to a friend
+        - Focus on what matters to everyday people
+        - Make it relatable and shareable
+        - Use simple language - avoid jargon
+        - Keep paragraphs short for easy mobile reading
+        - Make it engaging enough to encourage reactions, comments, and shares
+        - The tone should be friendly and approachable
+
+        Remember: Facebook posts are typically shorter and more casual than LinkedIn. Focus on making it shareable and relatable.
+
+        {{ ctx.output_format }}
+
+        {{ _.role('user') }}
+        {{ article_text }}
+    "#
+}

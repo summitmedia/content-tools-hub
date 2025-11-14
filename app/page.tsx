@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowRight, FileText, Linkedin } from "lucide-react"
 import Link from "next/link"
+import { FacebookIcon } from "@/components/facebook-icon"
 
 export default function HomePage() {
   return (
@@ -18,7 +19,7 @@ export default function HomePage() {
         </div>
 
         {/* Tools Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {/* Article Analysis Tool */}
           <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-blue-200">
             <CardHeader className="text-center pb-4">
@@ -64,6 +65,32 @@ export default function HomePage() {
               </div>
               <Link href="/linkedin-preview">
                 <Button className="w-full group-hover:bg-emerald-600 transition-colors">
+                  Create Post
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+
+          {/* Facebook Preview Tool */}
+          <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-blue-200">
+            <CardHeader className="text-center pb-4">
+              <div className="mx-auto w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 group-hover:bg-blue-200 transition-colors">
+                <FacebookIcon className="w-8 h-8 text-blue-600" />
+              </div>
+              <CardTitle className="text-2xl font-bold text-gray-800">Facebook Preview</CardTitle>
+              <CardDescription className="text-gray-600">
+                Preview and optimize your Facebook posts before publishing
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="text-center space-y-4">
+              <div className="text-sm text-gray-500 space-y-2">
+                <p>• Real-time post preview</p>
+                <p>• Link preview generation</p>
+                <p>• AI content optimization</p>
+              </div>
+              <Link href="/facebook-preview">
+                <Button className="w-full bg-[#1877F2] hover:bg-[#166FE5] text-white transition-colors">
                   Create Post
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
